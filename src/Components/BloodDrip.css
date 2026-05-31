@@ -8,7 +8,7 @@
     display: none;
 }
 
-body.horror .blood-drip-container {
+body.genre-death .blood-drip-container {
     display: block;
 }
 
