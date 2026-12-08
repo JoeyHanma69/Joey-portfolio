@@ -20,6 +20,14 @@ const certs = [
         pdf: '/certs/claude-code-in-action.pdf',
     },
     {
+        issuer: 'Anthropic · Claude Academy',
+        course: 'Introduction to Claude Cowork',
+        certNo: null,
+        verify: 'https://academy.claude.com/verify/d7c7c2655f409ed8411b84c2d2b67f94',
+        year: '2026',
+        pdf: '/certs/Introduction-to-Claude-CoWork.pdf',
+    },
+    {
         issuer: 'Akkodis Academy · Microsoft',
         course: 'Microsoft Data & AI Bootcamp: AI-900',
         certNo: 'L6JL99V6YYWQN',
