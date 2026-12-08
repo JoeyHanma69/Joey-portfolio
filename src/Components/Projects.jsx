@@ -32,7 +32,13 @@ const projectData = {
                 { label: 'Live Site', url: 'https://qe-mandarin-website.vercel.app' },
                 { label: 'GitHub', url: 'https://github.com/JoeyHanma69/qe-mandarin-website' },
             ],
-        }
+        },
+        {
+            tag: 'Software · C++17 · Compiler · x86-64 Assembly',
+            name: 'Toy C Compiler',
+            desc: 'A tiny C++17 compiler that turns `return <expr>;` with integers and + - * into x86-64 assembly (Intel syntax). A hand-written lexer feeds a parser that builds an AST, then a code generator emits the assembly, which gcc assembles into a runnable program.',
+            links: [{ label: 'GitHub', url: 'https://github.com/JoeyHanma69/toy-c-compiler' }],
+        },
         // Add more objects here...
     ],
     games: [
