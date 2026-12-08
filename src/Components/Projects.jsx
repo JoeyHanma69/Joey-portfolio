@@ -57,6 +57,12 @@ const projectData = {
     ],
     ai: [
         {
+        tag: 'AI · Python · Flask · WhatsApp Cloud API · SQLite · Ollama · Pytest',
+        name: 'WhatsApp Assistant (Two Businesses, One Server)',
+        desc: 'One Flask webhook running two WhatsApp agents, routed by the number a message arrives on. The itinerary agent checks a booking reference and full name before it shows anything, sends reminders 24 hours, 2 hours and 30 minutes before each hotel, taxi, restaurant or event, and when a client is running late it gives them the urgent line and how long the vendor will hold. The freelance agent answers FAQs and books discovery calls through a plain state machine that rejects weekends, after-hours times and clashes and offers the next free slots. The LLM only answers from a fixed facts list, and every booking or escalation pings the owner on WhatsApp. 88 tests.',
+        links: [{ label: 'GitHub', url: 'https://github.com/JoeyHanma69/WhatsApp-Assistant' }],
+        },
+        {
         tag: 'AI · Computer Vision · Qwen3.5-9B · Prompt Engineering · Evaluation',
         name: 'AI Guitar Chord Instructor (Research Prototype)',
         desc: 'A vision-model pipeline that checks a learner’s fretting hand against a reference fingering: pick a target chord, photograph the hand, and a guarded tutor prompt returns the exact string and fret to correct. Adding a single rule — never invent a mistake, say so when the chord is right — took tutor precision from 0.50 to 1.00 across the test set. Hand reading stayed the weak link at under half of finger positions, which is the result the project reports rather than hides.',
