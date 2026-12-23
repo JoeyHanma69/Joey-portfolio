@@ -21,13 +21,20 @@ import './index.css';
 
 
 export default function App() { 
-  const [splashDone, setSplashDone] = useState(false); 
+  // The loader plays once per visit, not on every refresh.
+  const [splashDone, setSplashDone] = useState(() => {
+    try { return sessionStorage.getItem('booted') === '1'; } catch { return false; }
+  });
+  const endSplash = () => {
+    try { sessionStorage.setItem('booted', '1'); } catch { /* private mode: play it again next time */ }
+    setSplashDone(true);
+  };
   useScrollReveal();
   useMagnetic();
   useScramble();
   return ( 
     <> 
-    {!splashDone && <Splash onDone={() => setSplashDone(true)} /> }  
+    {!splashDone && <Splash onDone={endSplash} /> }  
       <div style={{ 
         opacity: splashDone ? 1 : 0, 
         transition: 'opacity 0.8s ease',
@@ -55,7 +62,7 @@ export default function App() {
         color: 'var(--text-dim)',
         textTransform: 'uppercase', 
        }}>
-      © 2025 <span style={{ color: 'var(--red-bright)' }}>Joseph Linao</span> · All Rights Reserved
+      © 2026 <span style={{ color: 'var(--red-bright)' }}>Joseph Linao</span> · All Rights Reserved
       </footer> 
 
       <Musicbutton />

@@ -83,14 +83,14 @@ export default function Hero() {
                         <a href="#contact" className="btn-secondary" data-magnetic data-scramble>Get In Touch</a>
                     </div>
                 </div>
-                <div className="hero-image-wrap" data-reveal style={{ '--reveal-delay': '420ms' }} onClick={() => setBerserker(b => !b)}>
+                <button type="button" className="hero-image-wrap" aria-pressed={berserker} data-reveal style={{ '--reveal-delay': '420ms' }} onClick={() => setBerserker(b => !b)}>
                     <img
                         src={berserker ? '/goofy.jpg' : '/avatar.jpg'}
                         alt="Joey Linao"
                         className={`hero-avatar ${berserker ? 'berserker-mode' : ''}`}
                     />
                     <span className="avatar-hint">{berserker ? '> exit rock persona' : '> activate rock persona'}</span>
-                </div>
+                </button>
             </div>
 
             {/* Cinematic scroll indicator */}

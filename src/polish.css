@@ -1,0 +1,114 @@
+/* Hallmark · built: the project · redesign: polish · the cyberpunk look stays; this file only repairs it.
+   Loaded last (see main.jsx), so everything here wins over the component stylesheets. */
+
+/* ---- Reading: lighter body copy, nothing under 12px that you need to read */
+:root { --text-dim: #cfb3b7; }
+html, body { overflow-x: clip; }
+html { scroll-padding-top: 88px; }
+h1, h2, h3 { text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--cp-cyan); outline-offset: 3px; }
+.about-bio, .project-desc, .band-desc, .contact-intro { font-size: 1.0625rem; line-height: 1.65; }
+.timeline-desc { font-size: 1rem; line-height: 1.6; }
+.project-tag, .band-genre, .stat-label, .timeline-period, .timeline-place,
+.cert-issuer, .cert-year, .cert-no, .cert-verify, .project-link,
+.contact-detail-label, .contact-note, .avatar-hint { font-size: .75rem; }
+.contact-note, .form-group label { letter-spacing: .08em; }
+
+/* ---- Nav: inside the HUD frame, and present on phones */
+.navbar { height: 76px; padding: 12px 44px 0; }
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .8125rem; color: var(--text); }
+
+/* ---- Hero */
+.btn-primary, .btn-primary:hover { color: #120709; }
+.btn-primary, .btn-secondary { font-size: .9375rem; letter-spacing: .12em; }
+.hero-badges { margin: 0 0 1rem; }
+.badge-available { font-size: .8125rem; opacity: 1; }
+.hero-image-wrap { background: none; border: 0; padding: 0; color: inherit; text-align: left; }
+.hero-avatar { width: clamp(280px, 27vw, 380px); height: auto; aspect-ratio: 4 / 5; }
+.avatar-hint { margin: 1.6rem 0 0 1.75rem; }
+::placeholder { color: var(--text-dim); opacity: .85; }
+
+/* The side readouts need 190px of free margin or they print over the copy. */
+@media (max-width: 1520px) { .hud-widgets { display: none; } }
+
+/* ---- Panels: the chamfer was cutting through text because the boxes had no padding */
+.stat-block { padding: 1rem 1.25rem; }
+.about-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.about-timeline { gap: .75rem; }
+.timeline-entry, .timeline-entry:last-child { padding: 1.1rem 1.25rem; clip-path: none; }
+.timeline-dot { left: -1.85rem; top: 1.4rem; }
+.timeline-role { font-size: 1.0625rem; }
+.contact-form { padding: 2rem; max-width: 640px; }
+.contact-detail-item { padding: 1rem 1.5rem; }
+.contact-detail-value { display: inline-flex; align-items: center; min-height: 32px; font-size: 1rem; }
+.project-tag, .band-genre {
+    display: inline-block; padding: .35rem .65rem; margin-bottom: .9rem;
+    line-height: 1.6; letter-spacing: .06em; color: var(--cp-cyan);
+}
+.project-name { font-size: 1.375rem; line-height: 1.15; }
+.project-card { display: flex; flex-direction: column; align-items: flex-start; }
+.project-links { margin-top: auto; }
+.project-link, .cert-verify { min-height: 32px; }
+
+/* ---- Grids that close: no lone card on the last row */
+.skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.projects-grid > :first-child { grid-column: span 2; }
+.projects-grid > :only-child { grid-column: 1 / -1; }
+.projects-grid > :first-child .project-name { font-size: 1.75rem; }
+.certs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cert-preview { display: block; height: auto; aspect-ratio: 16 / 9; padding: 0; border-width: 0 0 1px; cursor: pointer; }
+.cert-thumb { object-fit: cover; object-position: 50% 30%; display: block; }
+.cert-preview:focus-visible .cert-preview-overlay { opacity: 1; }
+.cert-modal-close { width: 44px; height: 44px; font-size: 1rem; }
+
+/* ---- The band gets the full width and its name at stage size */
+.music-grid { grid-template-columns: minmax(0, 1fr); }
+.band-card { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.band-cover {
+    height: auto; min-height: 340px; padding: 2.5rem; justify-content: flex-start; align-items: flex-end;
+    border-bottom: 0; border-right: 2px solid var(--cp-red);
+    background: linear-gradient(160deg, #4a0d18, #1a0b0e 70%);
+}
+.band-name { font-size: clamp(3rem, 7.4vw, 6.25rem); line-height: .88; margin: 0; }
+.band-info { align-self: center; padding: 2.5rem; }
+.band-desc { margin: 0; }
+
+/* ---- Floating controls */
+.music-btn { bottom: 1.75rem; right: 1.75rem; background: var(--cp-red-dim); font-size: 1.25rem; }
+.scan-btn { min-height: 44px; font-size: .75rem; color: var(--text); }
+footer { padding: 2rem 7rem !important; font-size: .75rem !important; letter-spacing: .12em !important; }
+
+/* ---- Tablets and phones */
+@media (max-width: 1000px) {
+    .skills-grid, .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about-grid, .band-card { grid-template-columns: minmax(0, 1fr); }
+    .band-cover { min-height: 240px; border-right: 0; border-bottom: 2px solid var(--cp-red); }
+    .skills-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+    .navbar { height: 64px; padding: 12px 24px 0; justify-content: center; }
+    .nav-logo { display: none; }
+    .nav-links { display: flex; justify-content: space-between; width: 100%; gap: 0; }
+    .nav-links a { font-size: .75rem; letter-spacing: 0; }
+    .hero-image-wrap { display: block; width: max-content; }
+    .hero-avatar { width: min(280px, 66vw); }
+    .hero-content { gap: 3rem; }
+    .projects-grid, .skills-grid, .certs-grid { grid-template-columns: minmax(0, 1fr); }
+    .projects-grid > :first-child { grid-column: auto; }
+    .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tab-controls { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .tab-btn { min-height: 48px; padding: 0 .5rem; border-bottom: 1px solid var(--red); }
+    .contact-form { padding: 1.25rem; }
+    .scan-btn { width: 44px; justify-content: center; padding: 0; }
+    .scan-btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .band-cover, .band-info { padding: 1.5rem; }
+    .about-section, .projects-section, .skills-section, .certs-section, .music-section, .contact-section { padding-inline: 1.5rem; }
+    .container { padding-inline: 0; }
+    footer { padding: 2rem 2rem 6rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body::after, .cursor, .hero-scroll-line, .hero-scroll-label { animation: none; }
+    body::after { display: none; }
+    .projects-grid { animation: none; }
+}
