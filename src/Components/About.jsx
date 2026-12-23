@@ -4,10 +4,10 @@ import SlashReveal from './SlashReveal';
 const timeline = [  
     {
         type: 'edu',
-        role: 'Master Of Artificial Intelligence',
+        role: 'Master of Artificial Intelligence',
         place: 'La Trobe University',
-        period: '2023',
-        desc: 'spealised in AI - currently making plans for any robotics/quantum computing units',
+        period: 'Current',
+        desc: 'Specialising in AI, and planning to take any robotics or quantum computing units on offer.',
     },
       {
         type: 'work',
@@ -35,7 +35,7 @@ const timeline = [
         role: 'Bachelor of Computer Science',
         place: 'Swinburne University of Technology',
         period: '2024 – 2025',
-        desc: 'Year 3 — specialising in AI, machine learning, systems engineering, application development, and game development.',
+        desc: 'Specialised in AI, machine learning, systems engineering, application development, and game development.',
     },
     {
         type: 'edu',
@@ -67,7 +67,7 @@ export default function About() {
                 <div className="about-grid" data-reveal>
                     <div className="about-intro">
                         <p className="about-bio">
-                            Computer Science student at Swinburne University — building software since before the degree made it official.
+                            Computer Science graduate from Swinburne University, building software since before the degree made it official.
                             The battlefield spans <strong>full-stack web development</strong>, <strong>AI & machine learning</strong>,
                             and <strong>game development</strong>, with real deployments across internships, university clubs, and independent projects.
                         </p>
@@ -77,9 +77,8 @@ export default function About() {
                             relentless iteration. Also speaks Chinese.
                         </p>
                         <p className="about-bio">
-                            Currently pursuing a Masters of Artificial Intelligence in La Trobe University — aligning technical depth
-                            with Artificial Intelligence work, <strong>LLMs</strong>, <strong>Machine Learning & Deep Learning</strong>.  
-                            And upcoming subjects.
+                            Currently doing a Masters of Artificial Intelligence at La Trobe University, focused on <strong>LLMs</strong>,{' '}
+                            <strong>machine learning and deep learning</strong>.
                         </p>
 
                         <div className="about-stats">

@@ -7,6 +7,15 @@ import { FaGithub, FaPlay, FaLinkedin, FaExternalLinkAlt } from 'react-icons/fa'
 const projectData = {
     software: [
         {
+            tag: 'Web · JavaScript · Vercel Functions · Web Speech API · SEO',
+            name: 'Quick & Easy Mandarin',
+            desc: 'A live site for a Melbourne Mandarin tutoring business, built with no framework and no build step. Click-to-hear Mandarin phrases through the Web Speech API, a five-question quiz with scoring, an FAQ accordion, and a serverless contact form protected by a honeypot field and a submission-timing check. Every animation switches off for visitors who ask for reduced motion.',
+            links: [
+                { label: 'Live Site', url: 'https://qe-mandarin-website.vercel.app' },
+                { label: 'GitHub', url: 'https://github.com/JoeyHanma69/qe-mandarin-website' },
+            ],
+        },
+        {
             tag: 'Software · Web · Python · CI/CD',
             name: 'BMI Calculator',
             desc: 'A web-based BMI calculator built with Python, HTML, and CSS — backed by a full CI/CD pipeline. Covers unit and integration testing for input validation, formula accuracy, and gender/age-based categorization.',
@@ -23,15 +32,6 @@ const projectData = {
             name: 'Job Application Tracker',
             desc: 'A full-stack CRUD app to track job applications through a status pipeline — with Google OAuth, automated email reminders via Resend, and a stats dashboard.',
             links:  [{ label: 'GitHub', url: 'https://github.com/JoeyHanma69/job-tracker' }],
-        },
-        {
-            tag: 'Web · JavaScript · Vercel Functions · Web Speech API · SEO',
-            name: 'Quick & Easy Mandarin',
-            desc: 'A live site for a Melbourne Mandarin tutoring business, built with no framework and no build step. Click-to-hear Mandarin phrases through the Web Speech API, a five-question quiz with scoring, an FAQ accordion, and a serverless contact form protected by a honeypot field and a submission-timing check. Every animation switches off for visitors who ask for reduced motion.',
-            links: [
-                { label: 'Live Site', url: 'https://qe-mandarin-website.vercel.app' },
-                { label: 'GitHub', url: 'https://github.com/JoeyHanma69/qe-mandarin-website' },
-            ],
         },
         {
             tag: 'Software · C++17 · Compiler · x86-64 Assembly',
@@ -77,7 +77,7 @@ const projectData = {
         {
         tag: 'AI · Machine Learning · Federated Learning · Deep Learning',
         name: 'RuralAi (Capstone Project)',
-        desc: 'A privacy-preserving Machine Learning (ML) and Federated Learning (FL) system for train detection and analytics.This project demonstrates how distributed AI can support transportation monitoring, railway safety, and real-time analytics — all while keeping sensitive video data secure on the edge.',
+        desc: 'A privacy-preserving Machine Learning (ML) and Federated Learning (FL) system for train detection and analytics. This project demonstrates how distributed AI can support transportation monitoring, railway safety, and real-time analytics — all while keeping sensitive video data secure on the edge.',
         links: [{ label: 'GitHub', url: 'https://github.com/leya00/Train' }],
         }, 
         {
@@ -87,14 +87,14 @@ const projectData = {
         links: [{ label: 'GitHub', url: 'https://github.com/JoeyHanma69/news-verifier' }],
         },  
         {
-        tag: 'AI · ML Model · Classification · DBSCAN processing · DataProcessing · Regression · KMeansClassifier',
+        tag: 'AI · ML Model · Classification · DBSCAN · Data Processing · Regression · KMeansClassifier',
         name: 'Weather Prediction System',
         desc: 'This project provides weather report predictions based on historical data and includes a front-end for user interaction and a back-end for data processing. The AI model integrated into the back end provides predictions based on pre-trained machine learning algorithms.',
         links: [{ label: 'GitHub', url: 'https://github.com/JoeyHanma69/Weather-Report-Prediction' }],
         },  
         {
         tag: 'AI · ML Model · Classification · MLPClassifier · tensorflow ',
-        name: 'MacDonalds Mlik Orde Prediction System',
+        name: 'McDonald’s Milk Order Prediction System',
         desc: 'This project provides a machine learning-based system for predicting milk order quantities for McDonalds stores. It uses historical milk usage data to predict future requirements, helping to optimize inventory management and reduce waste.',
         links: [{ label: 'GitHub', url: 'https://github.com/abdurrehman722/McDonalds-Milk-Product-Testing-Prototype' }],
         }, 
@@ -139,7 +139,7 @@ export default function Projects() {
             {/* Tab buttons */}
             <div className="tab-controls">
             {tabs.map(tab => (
-            <button key={tab} className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
+            <button key={tab} type="button" aria-pressed={activeTab === tab} className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
             onClick={() => setActiveTab(tab)}>{tabLabels[tab]}
             </button>
         ))}

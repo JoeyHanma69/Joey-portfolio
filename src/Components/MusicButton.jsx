@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react'
+import { FaVolumeMute, FaVolumeUp } from 'react-icons/fa'
 import './stylesheet/MusicButton.css'
 export default function MusicButton() {
     const [playing, setPlaying] = useState(false)
@@ -16,13 +17,15 @@ export default function MusicButton() {
     }
     return (
     <>
-    <audio ref={audioRef} loop src="/doom-theme.mp3" />
+    <audio ref={audioRef} loop preload="none" src="/doom-theme.mp3" />
     <button
     className={`music-btn ${playing ? 'playing' : ''}`}
     onClick={toggle}
     title="Toggle music"
+    aria-label="Background music"
+    aria-pressed={playing}
     >
-    {playing ? '🔊' : '🔇'}
+    {playing ? <FaVolumeUp /> : <FaVolumeMute />}
     </button>
     </>
  )

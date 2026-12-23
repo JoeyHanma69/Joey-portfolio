@@ -115,6 +115,20 @@ export default function Splash({ onDone }) {
         };
     }, [calm]);
 
+    // Any click or key skips the loader.
+    useEffect(() => {
+        const skip = e => {
+            if (e.key === ' ') e.preventDefault();   // Space would also scroll the page
+            finish.current();
+        };
+        window.addEventListener('pointerdown', skip);
+        window.addEventListener('keydown', skip);
+        return () => {
+            window.removeEventListener('pointerdown', skip);
+            window.removeEventListener('keydown', skip);
+        };
+    }, []);
+
     const active = run.path[Math.min(picked, SEQ_LEN - 1)];
     const scanning = phase === 'scan';
 
@@ -165,7 +179,7 @@ export default function Splash({ onDone }) {
                 </div>
 
                 <p className={`bp-status ${phase !== 'scan' ? 'ok' : ''}`}>
-                    {phase === 'scan' ? 'SCANNING SEQUENCE...' : 'SEQUENCE UPLOADED'}
+                    {phase === 'scan' ? 'SCANNING SEQUENCE... PRESS ANY KEY TO SKIP' : 'SEQUENCE UPLOADED'}
                 </p>
 
                 <div className="bp-timer">

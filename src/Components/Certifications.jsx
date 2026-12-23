@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './stylesheet/Certifications.css';
 import SlashReveal from './SlashReveal';
 
@@ -40,6 +40,13 @@ const certs = [
 export default function Certifications() {
     const [active, setActive] = useState(null);
 
+    useEffect(() => {
+        if (!active) return;
+        const onKey = e => { if (e.key === 'Escape') setActive(null); };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [active]);
+
     return (
         <section id="certifications" className="certs-section" style={{ position: 'relative', overflow: 'hidden' }}>
             <SlashReveal />
@@ -53,17 +60,12 @@ export default function Certifications() {
                     {certs.map((cert, i) => (
                         <div className="cert-card" key={i} data-reveal style={{ '--reveal-delay': `${i * 70}ms` }} onClick={() => setActive(cert)}>
                             <span className="card-scan">SCAN // VERIFIED</span>
-                            <div className="cert-preview">
-                                <iframe
-                                    src={`${cert.pdf}#toolbar=0&navpanes=0&scrollbar=0`}
-                                    title={cert.course}
-                                    className="cert-thumb"
-                                    scrolling="no"
-                                />
-                                <div className="cert-preview-overlay">
+                            <button type="button" className="cert-preview" aria-label={`View certificate: ${cert.course}`}>
+                                <img src={cert.pdf.replace('.pdf', '.jpg')} alt="" width="1210" height="935" loading="lazy" className="cert-thumb" />
+                                <span className="cert-preview-overlay">
                                     <span>View Certificate</span>
-                                </div>
-                            </div>
+                                </span>
+                            </button>
                             <div className="cert-body">
                                 <div className="cert-issuer">{cert.issuer}</div>
                                 <h3 className="cert-course">{cert.course}</h3>
@@ -87,10 +89,10 @@ export default function Certifications() {
             {/* Modal */}
             {active && (
                 <div className="cert-modal-backdrop" onClick={() => setActive(null)}>
-                    <div className="cert-modal" onClick={e => e.stopPropagation()}>
+                    <div className="cert-modal" role="dialog" aria-modal="true" aria-label={active.course} onClick={e => e.stopPropagation()}>
                         <div className="cert-modal-header">
                             <span className="cert-modal-title">{active.course}</span>
-                            <button className="cert-modal-close" onClick={() => setActive(null)}>✕</button>
+                            <button type="button" autoFocus aria-label="Close certificate" className="cert-modal-close" onClick={() => setActive(null)}>✕</button>
                         </div>
                         <iframe
                             src={active.pdf}

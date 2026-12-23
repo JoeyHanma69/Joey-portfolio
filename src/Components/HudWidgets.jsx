@@ -34,7 +34,7 @@ export default function HudWidgets() {
 
     useEffect(() => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const a = setInterval(() => setPct(p => (p >= 99 ? 11 : p + Math.floor(1 + Math.random() * 5))), 900);
+        const a = setInterval(() => setPct(p => (p >= 99 ? 11 : Math.min(99, p + Math.floor(1 + Math.random() * 5)))), 900);
         const b = setInterval(() => setLog(i => (i + 1) % LOG_LINES.length), 1800);
         return () => { clearInterval(a); clearInterval(b); };
     }, []);

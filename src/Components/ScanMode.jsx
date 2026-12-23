@@ -8,7 +8,7 @@ import './stylesheet/ScanMode.css';
    ─────────────────────────────────────────────────────────────── */
 
 const SECTIONS = [
-    ['about', 'SEC_01 // BACKGROUND'],
+    ['background', 'SEC_01 // BACKGROUND'],
     ['projects', 'SEC_02 // PROJECTS'],
     ['skills', 'SEC_03 // ARSENAL'],
     ['certifications', 'SEC_04 // CREDENTIALS'],

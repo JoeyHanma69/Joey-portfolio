@@ -3,15 +3,15 @@ import SlashReveal from './SlashReveal';
 
 const bands = [
  {
- emoji: '🎸',
- name: 'Reasonable Crashouts',
- genre: 'Covers on all Metal/Rock · Since 2026',
+ name: 'Reasonable Crashout',
+ genre: 'Covers of all Metal/Rock · Since 2026',
  desc: "Reasonable Crashout was born in the wreckage of failed units, ghosted job applications, and the slow realization that maybe IT wasn't built for us. Four college dropouts who traded keyboards for guitars and turned their frustration into noise. Loud, unfiltered, and probably still debugging.",
- links: [{ label: 'Spotify', url: '#' }, { label: 'Bandcamp', url: '#' }],
- } 
+ // Add { label: 'Spotify', url: 'https://...' } or Bandcamp here once the pages exist.
+ links: [],
+ }
 ]
 
-export default function Music() { 
+export default function Music() {
     return (
     <section id="music" className="music-section" style={{position:'relative',overflow:'hidden'}}>
     <SlashReveal />
@@ -22,23 +22,26 @@ export default function Music() {
         <div className="section-divider" />
     </div>
     <div className="music-grid">
-        {bands.map((band, i) => (
-        <div className="band-card" key={i} data-reveal style={{ '--reveal-delay': `${i * 70}ms` }}>
-        <div className="band-cover">{band.emoji}</div>
+        {bands.map((band) => (
+        <div className="band-card" key={band.name} data-reveal>
+        <div className="band-cover">
+        <h3 className="band-name"><span className="glitch" data-text={band.name}>{band.name}</span></h3>
+        </div>
         <div className="band-info">
-        <h3 className="band-name">{band.name}</h3>
         <p className="band-genre">{band.genre}</p>
         <p className="band-desc">{band.desc}</p>
+        {band.links.length > 0 && (
         <div className="band-links">
         {band.links.map(link => (
         <a key={link.label} href={link.url} className="band-link">{link.label}</a>
         ))}
         </div>
+        )}
         </div>
         </div>
         ))}
     </div>
     </div>
-    </section> 
+    </section>
     )
 }
