@@ -19,6 +19,9 @@ export default function Navbar() {
                         <a href={link.href} data-scramble>{link.label}</a>
                     </li>
                 ))}
+                <li>
+                    <a href="https://linaotech.com.au" className="nav-business" target="_blank" rel="noreferrer" data-scramble>Business ↗</a>
+                </li>
             </ul>
         </nav>
     )

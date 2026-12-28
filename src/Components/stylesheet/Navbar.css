@@ -42,6 +42,16 @@
     text-shadow: 0 0 8px var(--red); 
 } 
 
-@media (max-width: 768px) { 
+.nav-links a.nav-business {
+    color: var(--red-bright);
+    border: 1px solid var(--red);
+    padding: 0.4rem 0.9rem;
+}
+
+.nav-links a.nav-business:hover {
+    box-shadow: 0 0 12px var(--red-glow);
+}
+
+@media (max-width: 768px) {
     .nav-links { display: none;}
 }

@@ -82,6 +82,7 @@ export default function Hero() {
                     <div className="hero-cta" data-reveal style={{ '--reveal-delay': '340ms' }}>
                         <a href="#projects" className="btn-primary" data-magnetic data-scramble>See My Work</a>
                         <a href="#contact" className="btn-secondary" data-magnetic data-scramble>Get In Touch</a>
+                        <a href="https://linaotech.com.au" className="btn-secondary" target="_blank" rel="noreferrer" data-magnetic data-scramble>My Business ↗</a>
                     </div>
                 </div>
                 <div className="hero-image-wrap" data-reveal style={{ '--reveal-delay': '420ms' }} onClick={() => setBerserker(b => !b)}>

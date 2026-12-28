@@ -114,6 +114,10 @@ export default function Contact() {
                         <span className="contact-detail-label">// phone</span>
                         <a href="tel:+61423239004" className="contact-detail-value">+61 423 239 004</a>
                     </div>
+                    <div className="contact-detail-item">
+                        <span className="contact-detail-label">// business</span>
+                        <a href="https://linaotech.com.au" className="contact-detail-value" target="_blank" rel="noreferrer">linaotech.com.au</a>
+                    </div>
                 </div>
                 <div className="social-links">
                     <a href="https://github.com/JoeyHanma69" className="social-link" target="_blank" rel="noreferrer">GitHub</a>
